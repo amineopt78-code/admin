@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101b">
+<title>AnimeHub Admin</title>
+<style>
+:root{--bg:#0d0c14;--panel:#151421;--panel2:#1b1929;--line:#29263b;--text:#f5f2ff;--muted:#9b96b2;--purple:#9875ff;--purple2:#7654e8;--gold:#e9bd72;--red:#ff6b78;--green:#5ed6a0;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#30214c 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#11101a;border-left:1px solid var(--line);padding:25px 18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;margin:4px 8px 35px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),#d6a5ff);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 30px #9875ff44}.navlabel{font-size:11px;color:#77718d;margin:20px 12px 9px}.nav{display:grid;gap:7px}.nav button{width:100%;text-align:right;color:var(--muted);background:transparent;padding:12px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#28233b;color:white}.nav .ico{width:20px;text-align:center;color:var(--gold)}.sidefoot{position:absolute;bottom:20px;right:18px;left:18px;color:#77718d;font-size:12px;line-height:1.8}.main{padding:30px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.5px}.topbar h1{font-size:27px;margin:5px 0}.sub{color:var(--muted);font-size:13px}.topactions{display:flex;gap:9px;flex-wrap:wrap}.btn{border-radius:12px;padding:10px 15px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));border:0;color:white;box-shadow:0 7px 22px #7654e844}.btn.gold{background:#302719;color:var(--gold);border:1px solid #5a4528}.btn.danger{color:#ff9aa3;border-color:#58303b;background:#281921}.btn:disabled{opacity:.5;cursor:not-allowed}.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat,.panel{background:linear-gradient(145deg,#191726,#14131f);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:19px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#9875ff12;left:-25px;top:-30px}.statlabel{color:var(--muted);font-size:12px}.statnum{font-size:29px;font-weight:850;margin:9px 0 2px}.statnote{font-size:11px;color:#77718d}.contentgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}.panel{padding:20px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panelhead h2{font-size:16px;margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.field{width:100%;background:#100f19;color:var(--text);border:1px solid #302c43;border-radius:11px;padding:11px 12px;outline:none}.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9875ff1c}.search{flex:1;min-width:170px}.select{max-width:170px}.animegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.animecard{background:#100f19;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.poster{height:185px;background:#242033;position:relative}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .noimg{height:100%;display:grid;place-items:center;color:#817a9b;font-size:35px}.cardbody{padding:12px}.cardtitle{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cardmeta{font-size:11px;color:var(--muted);margin-top:5px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.tag{font-size:10px;color:#c8b9ff;background:#302747;padding:4px 7px;border-radius:20px}.cardactions{display:flex;gap:6px;margin-top:12px}.cardactions button{flex:1;padding:7px 4px;border-radius:8px;font-size:11px;background:#252237;color:#ddd6f6}.cardactions button:hover{background:#3b315b}.empty{text-align:center;padding:45px 15px;color:var(--muted);grid-column:1/-1}.activity{display:grid;gap:13px}.activityrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);border-bottom:1px solid #262337;padding-bottom:10px}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:6px}.statusdot.off{background:var(--gold)}.page{display:none}.page.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgroup{display:grid;gap:6px}.formgroup.full{grid-column:1/-1}.formgroup label{font-size:12px;color:#bcb6d1}.formgroup small{font-size:10px;color:#77718d}.editorlayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:15px}.posterbox{border:1px dashed #51476f;border-radius:14px;padding:12px;text-align:center;background:#100f19}.posterpreview{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#262238}.episodeitem{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;margin:8px 0}.episodeitem .field{padding:9px}.anilistresults{display:grid;gap:10px;margin-top:14px}.result{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;background:#100f19;border:1px solid var(--line);border-radius:13px;padding:9px}.result img{width:65px;height:88px;object-fit:cover;border-radius:8px}.resulttitle{font-weight:800;font-size:13px}.resultmeta{font-size:11px;color:var(--muted);margin-top:4px}.settingsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{padding:12px 14px;border-radius:12px;background:#29233a;color:#cfc4ff;font-size:12px;line-height:1.7;border:1px solid #453761}.notice.warn{background:#302719;color:#e9c98e;border-color:#58472c}.toast{position:fixed;bottom:22px;left:22px;z-index:20;background:#242137;border:1px solid #4b4266;padding:12px 18px;border-radius:12px;box-shadow:0 12px 35px #0008;display:none;max-width:min(90vw,420px)}.toast.show{display:block}.mobilemenu{display:none}.muted{color:var(--muted)}.divider{height:1px;background:var(--line);margin:17px 0}
+@media(max-width:1050px){.contentgrid{grid-template-columns:1fr}.animegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.editorlayout{grid-template-columns:1fr 220px}}
+@media(max-width:760px){.shell{display:block}.sidebar{height:auto;position:relative;padding:13px 14px;border-left:0;border-bottom:1px solid var(--line)}.brand{margin:0;font-size:17px}.brandmark{width:36px;height:36px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;margin-top:12px;padding-bottom:2px}.nav button{white-space:nowrap;width:auto;padding:9px 12px;font-size:12px}.main{padding:18px 13px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:23px}.gridstats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.statnum{font-size:24px}.animegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.poster{height:160px}.panel{padding:14px}.editorlayout{grid-template-columns:1fr}.posterbox{display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:right;gap:12px}.posterpreview{width:90px;height:130px}.formgrid{grid-template-columns:1fr}.formgroup.full{grid-column:auto}.settingsrow{grid-template-columns:1fr}.result{grid-template-columns:54px 1fr}.result img{width:54px;height:74px}.result .btn{grid-column:1/-1}.topactions{width:100%}.topactions .btn{flex:1}.episodeitem{grid-template-columns:55px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">✦</div><div>Anime<span style="color:var(--gold)">Hub</span><div style="font-size:10px;color:var(--muted);font-weight:500">CONTROL CENTER</div></div></div>
+ <div class="navlabel">القائمة الرئيسية</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>نظرة عامة</button>
+  <button data-page="library"><span class="ico">▤</span>مكتبة الأنمي</button>
+  <button data-page="editor"><span class="ico">＋</span>إضافة أنمي</button>
+  <button data-page="anilist"><span class="ico">◉</span>AniList</button>
+  <button data-page="settings"><span class="ico">⚙</span>الإعدادات والربط</button>
+ </nav>
+ <div class="sidefoot">ANIMEHUB ADMIN · V2.0<br>إدارة مكتبتك من مكان واحد</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div><div class="eyebrow">ANIMEHUB / ADMIN</div><h1 id="pageTitle">نظرة عامة</h1><div class="sub">أهلاً بك! تحكّم بمكتبة الأنمي بسهولة.</div></div>
+  <div class="topactions"><button class="btn" id="exportBtn">↓ تصدير JSON</button><button class="btn primary" id="newAnimeBtn">＋ إضافة أنمي</button></div>
+ </header>
+
+ <section class="page active" id="page-dashboard">
+  <div class="gridstats">
+   <div class="stat"><div class="statlabel">إجمالي الأنميات</div><div class="statnum" id="statAnime">0</div><div class="statnote">في مكتبتك الحالية</div></div>
+   <div class="stat"><div class="statlabel">إجمالي الحلقات</div><div class="statnum" id="statEpisodes">0</div><div class="statnote">حسب البيانات المسجلة</div></div>
+   <div class="stat"><div class="statlabel">الأنميات المكتملة</div><div class="statnum" id="statComplete">0</div><div class="statnote">حالتها مكتمل</div></div>
+   <div class="stat"><div class="statlabel">روابط الحلقات</div><div class="statnum" id="statLinks">0</div><div class="statnote">روابط محفوظة</div></div>
+  </div>
+  <div class="contentgrid">
+   <div class="panel"><div class="panelhead"><h2>أحدث الأنميات</h2><button class="btn" data-goto="library">عرض المكتبة ←</button></div><div class="animegrid" id="recentGrid"></div></div>
+   <div>
+    <div class="panel"><div class="panelhead"><h2>حالة الاتصال</h2><span class="statusdot off" id="connectionDot"></span></div><div class="activity" id="connectionInfo"><div class="activityrow"><span>التخزين المحلي</span><b style="color:var(--green)">نشط</b></div><div class="activityrow"><span>GitHub</span><b id="ghStatus">غير مربوط</b></div><div class="activityrow"><span>AniList API</span><b style="color:var(--green)">متاح للبحث</b></div></div></div>
+    <div class="panel"><div class="panelhead"><h2>اختصارات</h2></div><div style="display:grid;gap:9px"><button class="btn" data-goto="anilist">◉ البحث في AniList</button><button class="btn" data-goto="editor">＋ إنشاء بطاقة أنمي</button><button class="btn" id="importBtn">↑ استيراد JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="page-library">
+  <div class="panel"><div class="panelhead"><h2>مكتبة الأنمي</h2><span class="muted" id="libraryCount">0 عنصر</span></div>
+   <div class="toolbar"><input class="field search" id="librarySearch" placeholder="ابحث باسم الأنمي أو الكلمات المفتاحية..."><select class="field select" id="statusFilter"><option value="">كل الحالات</option><option value="مكتمل">مكتمل</option><option value="يعرض">يعرض</option><option value="قريباً">قريباً</option><option value="غير معروف">غير معروف</option></select><button class="btn" id="clearSearch">مسح</button></div>
+   <div class="animegrid" id="libraryGrid"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-editor">
+  <div class="panel">
+   <div class="panelhead"><div><h2 id="editorHeading">إضافة أنمي جديد</h2><div class="sub">أدخل البيانات أو استوردها مباشرة من AniList.</div></div><button class="btn" id="resetEditor">تفريغ الحقول</button></div>
+   <div class="editorlayout">
+    <div>
+     <div class="formgrid">
+      <div class="formgroup"><label>معرّف الأنمي (ID)</label><input class="field" id="f-id" placeholder="مثال: dragon-ball-super"></div>
+      <div class="formgroup"><label>اسم الأنمي</label><input class="field" id="f-title" placeholder="اسم الأنمي"></div>
+      <div class="formgroup"><label>التصنيفات</label><input class="field" id="f-genres" placeholder="أكشن، مغامرات، خيال"></div>
+      <div class="formgroup"><label>سنة الإصدار</label><input class="field" id="f-year" type="number" placeholder="2026"></div>
+      <div class="formgroup"><label>الحالة</label><select class="field" id="f-status"><option>غير معروف</option><option>يعرض</option><option>مكتمل</option><option>قريباً</option></select></div>
+      <div class="formgroup"><label>عدد الحلقات</label><input class="field" id="f-episodes" type="number" min="0" placeholder="مثال: 12"></div>
+      <div class="formgroup full"><label>وصف عدد الحلقات (اختياري)</label><input class="field" id="f-episodesText" placeholder="مثال: 12 حلقة"></div>
+      <div class="formgroup full"><label>الكلمات المفتاحية للبحث</label><input class="field" id="f-keywords" placeholder="اسم عربي، اسم إنجليزي، اختصارات..."></div>
+      <div class="formgroup full"><label>القصة / الوصف</label><textarea class="field" id="f-story" rows="4" placeholder="اكتب نبذة مختصرة عن الأنمي..."></textarea></div>
+      <div class="formgroup full"><label>اسم مجلد الحلقات المحلي (اختياري)</label><input class="field" id="f-folder" placeholder="dragon-ball-super"></div>
+     </div>
+     <div class="divider"></div>
+     <div class="panelhead"><h2>الحلقات والروابط</h2><button class="btn gold" id="addEpisode">＋ إضافة رابط</button></div>
+     <div id="episodeLinks"></div>
+     <div class="sub">أضف رقم الحلقة ورابط الفيديو. AniList يوفر عدد الحلقات والبيانات، وليس روابط مشاهدة الحلقات.</div>
+     <div class="divider"></div>
+     <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" id="saveAnime">حفظ الأنمي</button><button class="btn" id="cancelEdit">إلغاء</button></div>
+    </div>
+    <div class="posterbox"><img class="posterpreview" id="posterPreview" alt="معاينة الغلاف" src=""><div><b>غلاف الأنمي</b><p class="sub">ارفع صورة من جهازك أو استخدم غلاف AniList.</p><input class="field" style="padding:8px;font-size:11px" type="file" id="posterFile" accept="image/*"><input class="field" style="margin-top:8px;font-size:11px" id="f-poster" placeholder="رابط الغلاف (اختياري)"><button class="btn" style="width:100%;margin-top:8px" id="clearPoster">إزالة الغلاف</button></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="page-anilist">
+  <div class="panel">
+   <div class="panelhead"><div><h2>استيراد من AniList</h2><div class="sub">ابحث عن الأنمي واستورد بياناته تلقائياً إلى المحرر.</div></div><span class="tag">GRAPHQL API</span></div>
+   <div class="notice">اكتب الاسم بالإنجليزية أو اليابانية أو العربية (إن كان مدعوماً في الفهرس). اختر النتيجة الصحيحة لأن بعض الأنميات لها مواسم وأفلام متعددة.</div>
+   <div class="toolbar" style="margin-top:15px"><input class="field search" id="aniSearch" placeholder="مثال: Dragon Ball Super"><button class="btn primary" id="aniSearchBtn">بحث</button></div>
+   <div id="aniStatus" class="sub">جاهز للبحث · لا تحتاج إلى API Key للبحث العام.</div>
+   <div class="anilistresults" id="aniResults"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="panel"><div class="panelhead"><h2>ربط GitHub</h2><span class="tag">SYNC</span></div>
+   <div class="notice warn">رمز GitHub يُستخدم داخل متصفحك فقط لإرسال التحديثات إلى مستودعك. لا تضع الرمز في ملف HTML ولا تشاركه مع أي شخص. الأفضل استخدام Fine-grained token بصلاحية Contents: Read and write للمستودع المطلوب فقط.</div>
+   <div class="settingsrow" style="margin-top:15px">
+    <div class="formgroup"><label>اسم المستخدم</label><input class="field" id="ghOwner" value="amineopt78-code"></div>
+    <div class="formgroup"><label>اسم المستودع</label><input class="field" id="ghRepo" value="Amine."></div>
+    <div class="formgroup"><label>الفرع</label><input class="field" id="ghBranch" value="main"></div>
+    <div class="formgroup"><label>مسار ملف المكتبة</label><input class="field" id="ghPath" value="library.json"></div>
+    <div class="formgroup full"><label>GitHub Token</label><input class="field" id="ghToken" type="password" autocomplete="off" placeholder="الصق الرمز هنا عند الحاجة"></div>
+   </div>
+   <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px"><button class="btn primary" id="saveGh">حفظ إعدادات الربط</button><button class="btn gold" id="loadGh">تحميل المكتبة من GitHub</button><button class="btn" id="pushGh">رفع المكتبة إلى GitHub</button><button class="btn danger" id="forgetToken">مسح الرمز</button></div>
+   <p class="sub" id="ghMessage" style="margin-top:12px">لم يتم الاتصال بعد.</p>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>النسخ الاحتياطي</h2></div><p class="sub">احتفظ بنسخة من library.json قبل التعديلات الكبيرة. التصدير والاستيراد يعملان دون اتصال.</p><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="exportBtn2">↓ تنزيل نسخة JSON</button><button class="btn" id="importBtn2">↑ استيراد نسخة JSON</button></div></div>
+ </section>
+ <footer class="sub" style="text-align:center;padding:15px">AnimeHub Admin · صُنع لإدارة مكتبتك بسهولة ✦</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const API='https://graphql.anilist.co';
+const STORAGE='animehub_admin_library_v2';
+let library=[],editingId=null,posterData='',episodeRows=[];
+const seed=[{id:'dbs-beerus',title:'Dragon Ball Super: Beerus',poster:'images/poster-beerus.png',keywords:'دراغون بول سوبر بيروس، Dragon Ball Super Beerus',genres:'أكشن، مغامرات، خيال',year:'2026',status:'غير معروف',episodes:0,episodesText:'',story:'',folder:'dbs-beerus',links:[]}];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),3200)}
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem(STORAGE)||'null');library=Array.isArray(v)?v:seed.slice()}catch{library=seed.slice()}normalize();renderAll()}
+function normalize(){library=library.filter(x=>x&&typeof x==='object').map(x=>({...x,id:String(x.id||('anime-'+Date.now())),title:String(x.title||'بدون عنوان'),genres:x.genres||'',keywords:x.keywords||'',episodes:Number(x.episodes)||0,links:Array.isArray(x.links)?x.links:[]}))}
+function persist(){localStorage.setItem(STORAGE,JSON.stringify(library))}
+function posterUrl(a){return a.posterUrl||a.poster||''}
+function totalLinks(){return library.reduce((n,a)=>n+(a.links?.length||0),0)}
+function renderStats(){$('statAnime').textContent=library.length;$('statEpisodes').textContent=library.reduce((n,a)=>n+(Number(a.episodes)||0),0);$('statComplete').textContent=library.filter(a=>a.status==='مكتمل'||a.status==='FINISHED').length;$('statLinks').textContent=totalLinks()}
+function card(a){const p=posterUrl(a);return `<article class="animecard"><div class="poster">${p?`<img src="${safeText(p)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'<div class="noimg">✦</div>'}</div><div class="cardbody"><div class="cardtitle" title="${safeText(a.title)}">${safeText(a.title)}</div><div class="cardmeta">${safeText(a.year||'—')} · ${safeText(a.status||'غير معروف')} · ${Number(a.episodes)||0} حلقة</div><div class="tags">${String(a.genres||'').split(/[،,]/).filter(Boolean).slice(0,2).map(g=>`<span class="tag">${safeText(g.trim())}</span>`).join('')}</div><div class="cardactions"><button data-edit="${safeText(a.id)}">تعديل</button><button data-delete="${safeText(a.id)}">حذف</button></div></div></article>`}
+function renderAll(){renderStats();$('recentGrid').innerHTML=library.length?library.slice(-3).reverse().map(card).join(''):'<div class="empty">لا توجد أنميات بعد. ابدأ بإضافة أول أنمي ✦</div>';renderLibrary()}
+function renderLibrary(){const q=$('librarySearch').value.trim().toLowerCase(),st=$('statusFilter').value;const arr=library.filter(a=>(!st||a.status===st)&&(!q||[a.title,a.id,a.keywords,a.genres].join(' ').toLowerCase().includes(q)));$('libraryCount').textContent=arr.length+' عنصر';$('libraryGrid').innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>'}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const names={dashboard:'نظرة عامة',library:'مكتبة الأنمي',editor:'محرر الأنمي',anilist:'AniList',settings:'الإعدادات والربط'};$('pageTitle').textContent=names[name]||'AnimeHub';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+function clearEditor(){editingId=null;posterData='';episodeRows=[];['f-id','f-title','f-genres','f-year','f-episodes','f-episodesText','f-keywords','f-story','f-folder','f-poster'].forEach(id=>$(id).value='');$('f-status').value='غير معروف';$('posterPreview').src='';$('posterFile').value='';$('editorHeading').textContent='إضافة أنمي جديد';renderEpisodes()}
+function editAnime(id){const a=library.find(x=>x.id===id);if(!a)return;editingId=id;posterData='';$('editorHeading').textContent='تعديل: '+a.title;for(const k of ['id','title','genres','year','status','episodes','episodesText','keywords','story','folder'])$('f-'+k).value=a[k]??'';$('f-poster').value=a.posterUrl||a.poster||'';$('posterPreview').src=posterUrl(a);episodeRows=(a.links||[]).map((l,i)=>typeof l==='string'?{episode:i+1,url:l}:{episode:l.episode??i+1,url:l.url||''});renderEpisodes();showPage('editor')}
+function renderEpisodes(){$('episodeLinks').innerHTML=episodeRows.length?episodeRows.map((r,i)=>`<div class="episodeitem"><input class="field" type="number" min="1" value="${safeText(r.episode)}" data-ep="${i}" placeholder="رقم"><input class="field" value="${safeText(r.url)}" data-url="${i}" placeholder="رابط الحلقة"><button class="btn danger" data-remove-ep="${i}">×</button></div>`).join(''):'<div class="sub">لا توجد روابط حلقات مضافة.</div>'}
+$('episodeLinks').addEventListener('input',e=>{const i=e.target.dataset.ep??e.target.dataset.url;if(i===undefined)return;const n=Number(i);if(e.target.dataset.ep!==undefined)episodeRows[n].episode=e.target.value;else episodeRows[n].url=e.target.value});
+$('episodeLinks').addEventListener('click',e=>{const b=e.target.closest('[data-remove-ep]');if(b){episodeRows.splice(Number(b.dataset.removeEp),1);renderEpisodes()}});
+$('addEpisode').onclick=()=>{episodeRows.push({episode:episodeRows.length+1,url:''});renderEpisodes()};
+$('posterFile').onchange=()=>{const f=$('posterFile').files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('اختر ملف صورة صالحاً');const reader=new FileReader();reader.onload=()=>{posterData=reader.result;$('posterPreview').src=posterData;$('f-poster').value=''};reader.readAsDataURL(f)};
+$('f-poster').oninput=()=>{posterData='';$('posterPreview').src=$('f-poster').value};
+$('clearPoster').onclick=()=>{posterData='';$('f-poster').value='';$('posterFile').value='';$('posterPreview').src=''};
+$('saveAnime').onclick=()=>{const id=$('f-id').value.trim()||slug($('f-title').value);const title=$('f-title').value.trim();if(!title)return toast('اكتب اسم الأنمي أولاً');if(!id)return toast('أدخل معرّفاً صالحاً');const a={id,title,genres:$('f-genres').value.trim(),year:$('f-year').value,status:$('f-status').value,episodes:Number($('f-episodes').value)||0,episodesText:$('f-episodesText').value.trim(),keywords:$('f-keywords').value.trim(),story:$('f-story').value.trim(),folder:$('f-folder').value.trim(),links:episodeRows.filter(x=>x.url.trim()).map(x=>({episode:Number(x.episode)||1,url:x.url.trim()}))};const old=library.find(x=>x.id===editingId);if(posterData)a.poster=posterData;else if($('f-poster').value.trim())a.poster=$('f-poster').value.trim();else if(old?.poster)a.poster=old.poster;if(editingId){const idx=library.findIndex(x=>x.id===editingId);library[idx]=a}else{if(library.some(x=>x.id===id))return toast('هذا المعرّف مستخدم بالفعل');library.push(a)}persist();clearEditor();renderAll();showPage('library');toast('تم حفظ بيانات الأنمي بنجاح')};
+function slug(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'anime-'+Date.now()}
+$('resetEditor').onclick=clearEditor;$('cancelEdit').onclick=()=>{clearEditor();showPage('library')};$('newAnimeBtn').onclick=()=>{clearEditor();showPage('editor')};
+document.addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(ed)editAnime(ed.dataset.edit);if(del){const a=library.find(x=>x.id===del.dataset.delete);if(a&&confirm('حذف '+a.title+' من المكتبة؟')){library=library.filter(x=>x.id!==a.id);persist();renderAll();toast('تم حذف الأنمي')}}});
+$('librarySearch').oninput=renderLibrary;$('statusFilter').onchange=renderLibrary;$('clearSearch').onclick=()=>{$('librarySearch').value='';$('statusFilter').value='';renderLibrary()};
+function cleanDescription(s){return String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n\n').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#039;/g,"'").trim()}
+function statusAr(s){return ({FINISHED:'مكتمل',RELEASING:'يعرض',NOT_YET_RELEASED:'قريباً',CANCELLED:'ملغي',HIATUS:'متوقف'})[s]||'غير معروف'}
+async function searchAniList(){const q=$('aniSearch').value.trim();if(!q)return toast('اكتب اسم الأنمي للبحث');$('aniSearchBtn').disabled=true;$('aniStatus').textContent='جارٍ البحث في AniList...';$('aniResults').innerHTML='';const query=`query ($search:String!) { Page(page:1,perPage:12) { media(search:$search,type:ANIME,isAdult:false,sort:[SEARCH_MATCH,POPULARITY_DESC]) { id title { romaji english native } coverImage { extraLarge large } genres seasonYear status episodes description(asHtml:false) } } }`;try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{search:q}})});const data=await res.json();if(!res.ok||data.errors)throw new Error(data.errors?.[0]?.message||'تعذر إكمال طلب البحث');const items=data.data?.Page?.media||[];$('aniStatus').textContent=items.length?`تم العثور على ${items.length} نتيجة. اختر الأنمي الصحيح.`:'لم نعثر على نتائج.';$('aniResults').innerHTML=items.map(m=>{const title=m.title.english||m.title.romaji||m.title.native;return `<div class="result"><img src="${safeText(m.coverImage?.large||'')}" alt=""><div><div class="resulttitle">${safeText(title)}</div><div class="resultmeta">${safeText(m.title.romaji||'')}<br>${safeText(m.seasonYear||'سنة غير معروفة')} · ${safeText(m.episodes||'?')} حلقة · ${safeText(statusAr(m.status))}</div></div><button class="btn primary" data-anime-import="${m.id}">استيراد</button></div>`}).join('');window._aniResults=items}catch(err){$('aniStatus').textContent='حدث خطأ: '+err.message;$('aniResults').innerHTML='<div class="notice warn">تعذر الاتصال. تحقق من الإنترنت وحاول بعد قليل.</div>'}finally{$('aniSearchBtn').disabled=false}}
+$('aniSearchBtn').onclick=searchAniList;$('aniSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchAniList()});
+$('aniResults').addEventListener('click',e=>{const b=e.target.closest('[data-anime-import]');if(!b)return;const m=(window._aniResults||[]).find(x=>String(x.id)===b.dataset.animeImport);if(!m)return;clearEditor();editingId=null;$('f-id').value='anilist-'+m.id;$('f-title').value=m.title.english||m.title.romaji||m.title.native||'';$('f-genres').value=(m.genres||[]).join('، ');$('f-year').value=m.seasonYear||'';$('f-status').value=statusAr(m.status);$('f-episodes').value=m.episodes||'';$('f-episodesText').value=m.episodes?m.episodes+' حلقة':'';$('f-keywords').value=[m.title.romaji,m.title.english,m.title.native].filter(Boolean).join('، ');$('f-story').value=cleanDescription(m.description);$('f-poster').value=m.coverImage?.extraLarge||m.coverImage?.large||'';$('posterPreview').src=$('f-poster').value;showPage('editor');toast('تم استيراد البيانات. راجعها ثم اضغط حفظ الأنمي.')});
+function exportJSON(){const blob=new Blob([JSON.stringify(library,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='library.json';a.click();URL.revokeObjectURL(url)}
+$('exportBtn').onclick=exportJSON;$('exportBtn2').onclick=exportJSON;
+function importFile(){ $('importFile').click() }$('importBtn').onclick=importFile;$('importBtn2').onclick=importFile;
+$('importFile').onchange=async()=>{const f=$('importFile').files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw new Error('يجب أن يكون الملف مصفوفة JSON');if(!confirm(`استيراد ${data.length} أنمي؟ سيتم استبدال المكتبة الحالية.`))return;library=data;normalize();persist();renderAll();toast('تم استيراد المكتبة')}catch(e){toast('فشل الاستيراد: '+e.message)}finally{$('importFile').value=''}};
+const ghKeys=['ghOwner','ghRepo','ghBranch','ghPath'];function ghConfig(){return {owner:$('ghOwner').value.trim(),repo:$('ghRepo').value.trim(),branch:$('ghBranch').value.trim()||'main',path:$('ghPath').value.trim()||'library.json',token:$('ghToken').value.trim()}}
+function saveGhSettings(){const c=ghConfig();localStorage.setItem('animehub_gh_cfg',JSON.stringify({owner:c.owner,repo:c.repo,branch:c.branch,path:c.path}));if(c.token)sessionStorage.setItem('animehub_gh_token',c.token);$('ghStatus').textContent='الإعدادات محفوظة';$('ghStatus').style.color='var(--green)';$('connectionDot').classList.remove('off');toast('تم حفظ إعدادات GitHub')}
+function restoreGh(){try{const c=JSON.parse(localStorage.getItem('animehub_gh_cfg')||'{}');ghKeys.forEach(id=>{if(c[id.replace('gh','').toLowerCase()]!==undefined)$(id).value=c[id.replace('gh','').toLowerCase()]})}catch{}const t=sessionStorage.getItem('animehub_gh_token');if(t)$('ghToken').value=t}
+$('saveGh').onclick=saveGhSettings;$('forgetToken').onclick=()=>{sessionStorage.removeItem('animehub_gh_token');$('ghToken').value='';toast('تم مسح الرمز من جلسة المتصفح')};
+function ghHeaders(token){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}
+async function githubFile(){const c=ghConfig();if(!c.owner||!c.repo)throw Error('أدخل اسم المستخدم والمستودع');const url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;const headers=ghHeaders(c.token);const r=await fetch(url+'?ref='+encodeURIComponent(c.branch),{headers});if(!r.ok)throw Error(r.status===404?'الملف غير موجود أو لا تملك صلاحية القراءة.':`GitHub: ${r.status}`);return {data:await r.json(),url,headers}}
+$('loadGh').onclick=async()=>{try{saveGhSettings();$('ghMessage').textContent='جارٍ تحميل المكتبة...';const {data}=await githubFile();const raw=decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw Error('محتوى library.json ليس مصفوفة');library=parsed;normalize();persist();renderAll();$('ghMessage').textContent='تم تحميل المكتبة من GitHub بنجاح.';toast('تمت المزامنة من GitHub')}catch(e){$('ghMessage').textContent=e.message;toast(e.message)}};
+$('pushGh').onclick=async()=>{try{saveGhSettings();const c=ghConfig();if(!c.token)throw Error('أدخل GitHub Token أولاً');$('ghMessage').textContent='جارٍ تجهيز الرفع...';let sha;try{const old=await githubFile();sha=old.data.sha}catch(e){if(!String(e.message).includes('404'))throw e}const url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;const content=btoa(unescape(encodeURIComponent(JSON.stringify(library,null,2))));const body={message:'Update AnimeHub library from Admin',content,branch:c.branch};if(sha)body.sha=sha;const r=await fetch(url,{method:'PUT',headers:ghHeaders(c.token),body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.message||`GitHub: ${r.status}`);$('ghMessage').textContent='تم رفع library.json بنجاح إلى '+c.owner+'/'+c.repo;toast('تم رفع المكتبة إلى GitHub ✦')}catch(e){$('ghMessage').textContent=e.message;toast(e.message)}};
+$('ghToken').addEventListener('change',()=>{if($('ghToken').value.trim())sessionStorage.setItem('animehub_gh_token',$('ghToken').value.trim())});
+loadLocal();restoreGh();
+</script>
+</body>
+</html>
