@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة AnimeHub</title>
+<style>
+body{margin:0;background:#100c28;color:#eee;font:16px/1.6 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:14px}
+h1{color:#ffd14d;font-size:22px}
+section{background:#1d1745;border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;margin-top:10px;font-size:14px;color:#aab}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:11px;border-radius:8px;border:1px solid #4a3f8f;background:#0d0a20;color:#fff;font:inherit}
+button{background:#7333d9;border:0;margin-top:12px;font-weight:bold}
+button:disabled{opacity:.5}
+.ltr{direction:ltr;text-align:left}
+#msg{position:sticky;bottom:0;background:#ffd14d;color:#100c28;padding:10px;border-radius:8px;white-space:pre-wrap}
+#msg:empty{display:none}
+#eps div{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px}
+#eps span{flex:1;direction:ltr;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#eps button{width:auto;margin:0;padding:4px 10px;background:#8a2b45}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>إدارة AnimeHub</h1>
+
+<section>
+<label>المستودع (المالك/الاسم)</label>
+<input id="repo" class="ltr" value="amineopt78-code/Amine.">
+<label>مفتاح GitHub (ينحفظ في هذا المتصفح فقط)</label>
+<input id="token" class="ltr" type="password" autocomplete="off">
+<button id="load">تحميل المكتبة</button>
+<button id="forget">مسح المفتاح من الجهاز</button>
+</section>
+
+<div id="editor" class="hide">
+<section>
+<label>الأنمي</label>
+<select id="list"></select>
+<label>المعرّف id (إنجليزي صغير وأرقام و - )</label>
+<input id="id" class="ltr">
+<label>الاسم</label><input id="title">
+<label>التصنيف</label><input id="genres">
+<label>سنة الإصدار</label><input id="year" inputmode="numeric">
+<label>الحالة</label><input id="status">
+<label>عدد الحلقات</label><input id="episodes" type="number" min="1" max="2000">
+<label>نص عدد الحلقات (اختياري)</label><input id="episodesText">
+<label>القصة</label><textarea id="story" rows="5"></textarea>
+<label>كلمات البحث</label><input id="keywords">
+<label>بوستر جديد (اختياري، يتحول إلى 600x900)</label>
+<input id="poster" type="file" accept="image/*">
+</section>
+
+<section>
+<label>رقم الحلقة</label><input id="num" type="number" min="1" max="2000">
+<label>رابط الحلقة المباشر</label><input id="url" class="ltr" type="url">
+<button id="add">إضافة الرابط</button>
+<div id="eps"></div>
+</section>
+
+<button id="save">حفظ على GitHub</button>
+</div>
+<p id="msg"></p>
+</main>
+
+<script>
+(function () {
+var $ = function (i) { return document.getElementById(i); };
+var FIELDS = ['title','genres','year','status','episodesText','story','keywords'];
+var SEED = { id:'dbs-beerus', title:'Dragon Ball Super: Beerus', poster:'images/poster-beerus.png',
+  keywords:'دراغون بول سوبر بيروس', genres:'أكشن، مغامرات، خيال', year:'2026',
+  status:'مستمر (يُعرض أسبوعيًا)', episodes:11,
+  episodesText:'عُرضت 11 حلقة حتى 20-12-2026، والعدد الكلي غير مؤكد رسميًا',
+  story:'نسخة محسّنة من بداية Dragon Ball Super. بعد هزيمة ماجين بو تعيش الأرض في سلام، حتى يستيقظ بيروس إله الدمار من نومه الطويل ويبدأ البحث عن إله السوبر سايان، فيجد غوكو نفسه أمام خصم يهدد مصير الأرض.',
+  folder:'AnimeHub/dbs-beerus', links:{} };
+
+var lib = [], sha = null, index = -1, links = {}, dirty = false;
+
+function say(t) { $('msg').textContent = t; }
+function store(k, v) {
+  try { if (v === null) localStorage.removeItem(k); else if (v !== undefined) localStorage.setItem(k, v);
+        else return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+}
+function api(path, opt) {
+  opt = opt || {};
+  opt.cache = 'no-store';
+  opt.headers = { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' };
+  return fetch('https://api.github.com/repos/' + $('repo').value.trim() + path, opt);
+}
+function fail(r) {
+  var m = { 401:'المفتاح غير صحيح أو منتهي', 403:'المفتاح ما عنده صلاحية', 404:'المستودع غير موجود أو المفتاح ما يوصله',
+            409:'الملف تغيّر من مكان ثاني. حمّل المكتبة من جديد', 422:'GitHub رفض الطلب. حمّل المكتبة من جديد' };
+  return new Error(m[r.status] || 'خطأ من GitHub: ' + r.status);
+}
+function b64(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function unb64(s) {
+  var bin = atob(s.replace(/\s/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); }));
+}
+function put(path, content, oldSha) {
+  var body = { message: 'AnimeHub: update ' + path, content: content, branch: 'main' };
+  if (oldSha) body.sha = oldSha;
+  return api('/contents/' + path, { method: 'PUT', body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw fail(r); return r.json(); });
+}
+
+function fillList() {
+  $('list').innerHTML = '';
+  lib.forEach(function (a, i) { $('list').add(new Option(a.title, i)); });
+  $('list').add(new Option('+ إضافة أنمي جديد', -1));
+}
+function show(i) {
+  index = i;
+  var a = lib[i] || {};
+  $('list').value = i;
+  $('id').value = a.id || '';
+  $('id').readOnly = i >= 0;
+  FIELDS.forEach(function (f) { $(f).value = a[f] || ''; });
+  $('episodes').value = a.episodes || 1;
+  links = Object.assign({}, a.links);
+  $('poster').value = $('num').value = $('url').value = '';
+  dirty = false;
+  drawLinks();
+}
+function drawLinks() {
+  $('eps').innerHTML = '';
+  Object.keys(links).sort(function (a, b) { return a - b; }).forEach(function (n) {
+    var row = document.createElement('div'), t = document.createElement('span'), x = document.createElement('button');
+    t.textContent = n + ': ' + links[n];
+    x.textContent = 'حذف';
+    x.onclick = function () { delete links[n]; dirty = true; drawLinks(); };
+    row.append(t, x);
+    $('eps').append(row);
+  });
+}
+
+function load() {
+  if (!$('token').value.trim()) return say('أدخل المفتاح أولًا');
+  say('جارٍ التحميل...');
+  $('load').disabled = true;
+  // التأكد من المستودع أولًا حتى لا نخلط بين مستودع خاطئ وملف غير موجود
+  api('').then(function (r) {
+    if (!r.ok) throw fail(r);
+    return api('/contents/library.json?ref=main');
+  }).then(function (r) {
+    if (r.status === 404) return null;
+    if (!r.ok) throw fail(r);
+    return r.json();
+  }).then(function (file) {
+    var data = file ? JSON.parse(unb64(file.content)) : [SEED];
+    if (!Array.isArray(data)) throw new Error('library.json ليس قائمة');
+    lib = data; sha = file ? file.sha : null;
+    store('ah_token', $('token').value.trim());
+    store('ah_repo', $('repo').value.trim());
+    fillList(); show(lib.length ? 0 : -1);
+    $('editor').classList.remove('hide');
+    say(file ? 'تم التحميل' : 'ما فيه library.json، بيتم إنشاؤه عند أول حفظ');
+  }).catch(function (e) { say(e.message); })
+    .then(function () { $('load').disabled = false; });
+}
+
+function addLink() {
+  var n = Number($('num').value), u = $('url').value.trim();
+  if (!(n >= 1 && n <= 2000 && n % 1 === 0)) { say('رقم الحلقة من 1 إلى 2000'); return false; }
+  if (!/^https?:\/\/\S+$/.test(u)) { say('الرابط لازم يبدأ بـ http أو https'); return false; }
+  links[n] = u;
+  if (n > Number($('episodes').value)) $('episodes').value = n;
+  $('num').value = $('url').value = '';
+  dirty = true;
+  drawLinks();
+  say('أضيف الرابط. اضغط حفظ على GitHub');
+  return true;
+}
+
+function posterData(file) {
+  return new Promise(function (ok, no) {
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = 600; c.height = 900;
+      var s = Math.max(600 / img.width, 900 / img.height), w = img.width * s, h = img.height * s;
+      c.getContext('2d').drawImage(img, (600 - w) / 2, (900 - h) / 2, w, h);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL('image/png').split(',')[1]);
+    };
+    img.onerror = function () { no(new Error('ما قدرت أقرأ الصورة')); };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function save() {
+  if (($('num').value || $('url').value) && !addLink()) return;
+  var id = $('id').value.trim(), n = Number($('episodes').value);
+  if (!/^[a-z0-9-]+$/.test(id)) return say('المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط');
+  if (!$('title').value.trim()) return say('اكتب الاسم');
+  if (!(n >= 1 && n <= 2000 && n % 1 === 0)) return say('عدد الحلقات من 1 إلى 2000');
+  if (lib.some(function (a, i) { return i !== index && a.id === id; })) return say('المعرّف مستخدم');
+  if (Object.keys(links).some(function (k) { return Number(k) > n; })) return say('فيه رابط رقمه أكبر من عدد الحلقات');
+
+  var a = Object.assign({ folder: 'AnimeHub/' + id, poster: 'images/logo.png' }, lib[index]);
+  a.id = id; a.episodes = n; a.links = links;
+  FIELDS.forEach(function (f) { a[f] = $(f).value.trim(); });
+  if (!a.episodesText) delete a.episodesText;
+
+  var file = $('poster').files[0], upload = Promise.resolve();
+  $('save').disabled = true;
+  say('جارٍ الحفظ...');
+  if (file) {
+    var path = 'posters/' + id + '.png';
+    upload = Promise.all([posterData(file), api('/contents/' + path + '?ref=main')]).then(function (x) {
+      if (x[1].status === 404) return put(path, x[0]);
+      if (!x[1].ok) throw fail(x[1]);
+      return x[1].json().then(function (old) { return put(path, x[0], old.sha); });
+    }).then(function () { a.poster = path; });
+  }
+  upload.then(function () {
+    var next = lib.slice(), at = index < 0 ? next.length : index;
+    next[at] = a;
+    var bytes = new TextEncoder().encode(JSON.stringify(next, null, 2) + '\n');
+    return put('library.json', b64(bytes), sha).then(function (res) {
+      lib = next; sha = res.content.sha;
+      fillList(); show(at);
+      say('تم الحفظ. افتح AnimeHub من جديد بعد كم دقيقة');
+    });
+  }).catch(function (e) { say(e.message); })
+    .then(function () { $('save').disabled = false; });
+}
+
+$('token').value = store('ah_token');
+$('repo').value = store('ah_repo') || $('repo').value;
+$('load').onclick = load;
+$('add').onclick = addLink;
+$('save').onclick = save;
+$('editor').addEventListener('input', function (e) { if (e.target.id !== 'list') dirty = true; });
+$('list').onchange = function () {
+  var i = Number($('list').value);
+  if (dirty && !confirm('عندك تعديلات ما انحفظت. تتجاهلها؟')) { $('list').value = index; return; }
+  show(i);
+};
+$('forget').onclick = function () {
+  store('ah_token', null); $('token').value = '';
+  $('editor').classList.add('hide'); say('تم مسح المفتاح');
+};
+})();
+</script>
+</body>
+</html>
